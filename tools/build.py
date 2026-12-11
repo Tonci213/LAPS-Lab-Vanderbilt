@@ -31,6 +31,13 @@ def build(slug, label):
             raise FileNotFoundError(f"Missing website image: {name}")
         img.set("src", prefix + "assets/media/" + name)
         img.set("decoding", "async")
+    if slug == "people":
+        for figure in main.xpath('.//figure[contains(concat(" ", @class, " "), " lp-portrait ")]'):
+            picture = figure.find("img")
+            if picture is not None:
+                frame = etree.Element("span", attrib={"class": "portrait-frame"})
+                figure.replace(picture, frame)
+                frame.append(picture)
     if slug == "home":
         hero = main.xpath("./section")[0]
         slides = hero.xpath(".//*[contains(concat(' ',@class,' '),' lr-carousel-panel ')]")
