@@ -1,5 +1,9 @@
 # LAPS Lab website
 
+[**View the LAPS Lab website**](https://laps-lab-research.toncirafael.chatgpt.site/)
+
+Anyone with the website link can view the five lab pages without a GitHub account.
+
 A portable copy of the Learning, AI & Pathway Systems Lab website, prepared December 11, 2026. It includes Home, Research, People, News, and Contact. The People page includes Conrad Borchers, Xiaoshan Huang, Jasmine Zhang, Tonci Yason Rafael, Zuzanna Szul, and Harshita Ahuja.
 
 ## Preview
