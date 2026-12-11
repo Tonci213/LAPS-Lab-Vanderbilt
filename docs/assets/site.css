@@ -128,9 +128,6 @@ a { color:var(--teal); }
 .lr-research-row h2 { font-size:clamp(1.7rem,2.5vw,2.55rem); }
 .lr-research-row h3 { font-size:clamp(1.2rem,1.7vw,1.65rem); }
 .lr-research-row h2,.lr-research-row p:last-child { margin-bottom:0; }
-.directory-wrap { padding-block:1rem; border-bottom:1px solid var(--line); }
-.people-index { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; }
-.people-index a { font-size:.95rem; text-decoration:underline; text-underline-offset:.25em; padding:.4rem 0; }
 .lp-director-grid { display:grid; grid-template-columns:minmax(12rem,18rem) minmax(0,42rem); justify-content:center; align-items:center; gap:clamp(2.4rem,6vw,6rem); }
 .lp-director-section { scroll-margin-top:1rem; }
 .lp-portrait { margin:0; }
@@ -209,5 +206,4 @@ a { color:var(--teal); }
   .lr-research-row,.lp-director-grid { grid-template-columns:1fr; gap:1.25rem; }
   .research-art { max-height:13rem; aspect-ratio:1.8; }
   .lp-portrait { max-width:15rem; }
-  .people-index { gap:.2rem 1rem; }
 }

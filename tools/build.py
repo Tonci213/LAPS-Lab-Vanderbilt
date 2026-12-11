@@ -53,14 +53,6 @@ def build(slug, label):
             img = etree.Element("img", src=prefix + "assets/media/" + art, alt="",
                                 loading="lazy", decoding="async", attrib={"class": "research-art"})
             row.insert(0, img)
-    if slug == "people":
-        directory = etree.Element("nav", attrib={"class": "people-index", "aria-label": "Jump to a lab member"})
-        for person in main.xpath('./section[contains(@class,"lp-director-section")]'):
-            link = etree.SubElement(directory, "a", href="#" + person.get("id"))
-            link.text = person.xpath(".//h2")[0].text_content()
-        index_wrap = etree.Element("div", attrib={"class": "lr-wrap directory-wrap"})
-        index_wrap.append(directory)
-        main.insert(1, index_wrap)
     if slug == "contact":
         contact = main.xpath('.//div[contains(@class,"lr-contact-status")]')
         if contact:
