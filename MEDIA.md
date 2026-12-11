@@ -5,7 +5,7 @@ The original page sources retain their captions, image descriptions and WordPres
 | Asset | Source |
 | --- | --- |
 | LAPS Lab mark and wordmark | Original LAPS Lab project artwork |
-| Conrad Borchers portrait | [Conrad Borchers](https://cborchers.com/img/profile.jpg), credited on the People page under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Conrad Borchers portrait | [Conrad Borchers](https://cborchers.com/img/profile.jpg), [portrait attribution](docs/assets/media/conrad-borchers-credit.txt) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Xiaoshan Huang, Jasmine Zhang, Zuzanna Szul and Harshita Ahuja portraits | Member photographs supplied for the LAPS Lab team directory |
 | Tonci Yason Rafael portrait | [Personal portfolio portrait](https://digital-portfolio.toncirafael.chatgpt.site/profile-gallery/tonci-batik.webp) |
 | West End aerial | John Russell / Vanderbilt University, [Commodore City](https://news.vanderbilt.edu/2024/05/15/commodore-city-vanderbilt-and-nashville-continue-their-collegial-relationship-into-the-next-150-years/) |

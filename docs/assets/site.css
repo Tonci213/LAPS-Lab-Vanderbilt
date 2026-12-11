@@ -148,9 +148,6 @@ a { color:var(--teal); }
 #tonci-yason-rafael { --portrait-position:50% 48%; --portrait-zoom:1.55; }
 #zuzanna-szul { --portrait-zoom:1.1; }
 #harshita-ahuja { --portrait-position:100% 60%; --portrait-zoom:2.8; --portrait-origin:100% 73%; }
-.portrait-credits { padding-block:.65rem; font-size:.875rem; }
-.portrait-credits summary { width:fit-content; color:var(--teal); }
-.portrait-credits p { margin:.4rem 0 0; }
 .lp-director-copy h2 { margin-bottom:.55rem; }
 .lp-director-copy>p:not([class]) { max-width:64ch; }
 .lp-role { color:var(--teal); font-weight:600; }

@@ -36,6 +36,12 @@ def build(slug, label):
             picture = figure.find("img")
             if picture is not None:
                 frame = etree.Element("span", attrib={"class": "portrait-frame"})
+                image_path = Path(picture.get("src"))
+                credit_name = image_path.stem + "-credit.txt"
+                if (DEST / "assets/media" / credit_name).is_file():
+                    frame.tag = "a"
+                    frame.set("href", prefix + "assets/media/" + credit_name)
+                    frame.set("aria-label", "Image attribution: " + picture.get("alt", "portrait"))
                 figure.replace(picture, frame)
                 frame.append(picture)
     if slug == "home":
