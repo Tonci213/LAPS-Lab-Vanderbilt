@@ -59,7 +59,10 @@ def build(slug, label):
 <link rel="stylesheet" href="{prefix}assets/wordpress-base.css"><link rel="stylesheet" href="{prefix}assets/site.css"><script defer src="{prefix}assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a href="{prefix}" aria-label="LAPS Lab home"><img src="{prefix}assets/media/laps-mark.webp" alt=""><span><strong>LAPS Lab</strong><small>Learning, AI &amp; Pathway Systems</small></span></a><nav aria-label="Main menu">{''.join(nav)}</nav></div></header>
 {markup}
-<footer><div class="footer-inner"><p><strong>LAPS Lab</strong><br>Learning, AI &amp; Pathway Systems</p><nav aria-label="Footer">{''.join(nav)}</nav></div></footer>
+<footer class="site-footer"><div class="footer-inner">
+<img src="{prefix}assets/media/laps-mark.webp" alt="" width="36" height="36">
+<p><strong>LAPS Lab</strong><span>Learning, AI &amp; Pathway Systems</span></p>
+</div></footer>
 <details class="access"><summary aria-label="Accessibility settings"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="1.6" fill="currentColor"></circle><path d="M3 8l9 2 9-2M12 10v5m0-1-5 8m5-8 5 8"></path></svg></summary><div class="access-panel"><strong>Accessibility</strong>{settings}<button type="button" id="reset-options">Reset settings</button></div></details>
 </body></html>'''
     directory = DEST if slug == "home" else DEST / slug
