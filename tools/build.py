@@ -10,6 +10,12 @@ DEST = ROOT / "docs"
 PAGES = {"home": "Home", "projects": "Research", "people": "People", "news": "News", "contact": "Contact"}
 MEDIA = json.loads((ROOT / "wordpress/media-map.json").read_text())
 
+RESEARCH_ART = {
+    "adaptive-learning": "adaptive-learning.webp",
+    "student-persistence": "student-persistence.webp",
+    "higher-education": "higher-education-pathways.webp",
+}
+
 def build(slug, label):
     prefix = "./" if slug == "home" else "../"
     content = html.fromstring((ROOT / f"wordpress/pages/{slug}.html").read_text())
@@ -21,10 +27,9 @@ def build(slug, label):
     for img in main.xpath(".//img[@src]"):
         original = img.get("src")
         name = MEDIA[unquote(urlsplit(original).path.rsplit("/", 1)[-1])]
-        if (DEST / "assets/media" / name).is_file():
-            img.set("src", prefix + "assets/media/" + name)
-        else:
-            img.set("data-remote-art", "true")
+        if not (DEST / "assets/media" / name).is_file():
+            raise FileNotFoundError(f"Missing website image: {name}")
+        img.set("src", prefix + "assets/media/" + name)
         img.set("decoding", "async")
     if slug == "home":
         hero = main.xpath("./section")[0]
@@ -41,6 +46,26 @@ def build(slug, label):
         for i in range(len(slides)):
             etree.SubElement(controls, "button", type="button", attrib={"class":"slide-dot","aria-label":f"Show slide {i+1}","aria-current":str(i==0).lower()})
         hero.append(controls)
+    if slug == "projects":
+        for row in main.xpath('.//section[contains(@class,"lr-research-row")]'):
+            topic = row.get("id")
+            art = RESEARCH_ART[topic]
+            img = etree.Element("img", src=prefix + "assets/media/" + art, alt="",
+                                loading="lazy", decoding="async", attrib={"class": "research-art"})
+            row.insert(0, img)
+    if slug == "people":
+        directory = etree.Element("nav", attrib={"class": "people-index", "aria-label": "Jump to a lab member"})
+        for person in main.xpath('./section[contains(@class,"lp-director-section")]'):
+            link = etree.SubElement(directory, "a", href="#" + person.get("id"))
+            link.text = person.xpath(".//h2")[0].text_content()
+        index_wrap = etree.Element("div", attrib={"class": "lr-wrap directory-wrap"})
+        index_wrap.append(directory)
+        main.insert(1, index_wrap)
+    if slug == "contact":
+        contact = main.xpath('.//div[contains(@class,"lr-contact-status")]')
+        if contact:
+            link = etree.SubElement(contact[0], "a", href=prefix + "people/#conrad-borchers")
+            link.text = "Meet the Principal Investigator"
     for node in main.iter():
         for attr in list(node.attrib):
             if attr.startswith("data-wp-"):
@@ -50,14 +75,27 @@ def build(slug, label):
         path = prefix if key == "home" else prefix + key + "/"
         active = ' aria-current="page"' if key == slug else ""
         nav.append(f'<a href="{path}"{active}>{title}</a>')
-    options = [("font", "Dyslexia font"), ("contrast", "High contrast"), ("dim", "Lower brightness"), ("soft", "Warm background"), ("size", "Larger text"), ("space", "Text spacing"), ("motion", "Reduce motion")]
-    settings = "".join(f'<label><input type="checkbox" data-option="{key}"> {text}</label>' for key, text in options)
+    options = [
+        ("font", "Aa", "Dyslexia font", "Read with OpenDyslexic."),
+        ("contrast", "◐", "High contrast", "Use stronger text and borders."),
+        ("dim", "☼", "Lower brightness", "Soften the screen."),
+        ("soft", "◒", "Warm background", "Use warmer reading surfaces."),
+        ("size", "A+", "Larger text", "Increase reading size."),
+        ("space", "↔", "Text spacing", "Add space between letters and words."),
+        ("motion", "≈", "Reduce motion", "Stop automatic movement."),
+    ]
+    settings = "".join(
+        f'<label><span class="option-icon" aria-hidden="true">{icon}</span>'
+        f'<span><b>{title}</b><small>{description}</small></span>'
+        f'<input type="checkbox" data-option="{key}"></label>'
+        for key, icon, title, description in options
+    )
     markup = html.tostring(main,encoding="unicode",method="html",with_tail=False)
     page = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(label)} | LAPS Lab</title><link rel="icon" href="{prefix}assets/media/laps-mark.webp">
 <link rel="stylesheet" href="{prefix}assets/wordpress-base.css"><link rel="stylesheet" href="{prefix}assets/site.css"><script defer src="{prefix}assets/site.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a href="{prefix}" aria-label="LAPS Lab home"><img src="{prefix}assets/media/laps-mark.webp" alt=""><span><strong>LAPS Lab</strong><small>Learning, AI &amp; Pathway Systems</small></span></a><nav aria-label="Main menu">{''.join(nav)}</nav></div></header>
+<body class="page-{slug}"><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a href="{prefix}" aria-label="LAPS Lab home"><img src="{prefix}assets/media/laps-wordmark.webp" width="479" height="115" alt="LAPS Lab · Learning, AI &amp; Pathway Systems"></a><nav aria-label="Main menu">{''.join(nav)}</nav></div></header>
 {markup}
 <footer class="site-footer"><div class="footer-inner">
 <img src="{prefix}assets/media/laps-mark.webp" alt="" width="36" height="36">

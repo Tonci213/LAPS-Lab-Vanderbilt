@@ -20,11 +20,6 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.open) { panel.open = false; panel.querySelector('summary').focus(); }
   });
-  for (const img of document.querySelectorAll('[data-remote-art]')) {
-    const hideUnavailable = () => img.closest('figure').hidden = true;
-    img.addEventListener('error', hideUnavailable);
-    if (img.complete && !img.naturalWidth) hideUnavailable();
-  }
   const hero = document.querySelector('.lc-hero');
   if (!hero) return;
   const slides = [...hero.querySelectorAll('.lc-slide')];
@@ -32,14 +27,22 @@
   let current = 0;
   function show(index) {
     current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.hidden = i !== current);
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.inert = !active;
+      slide.setAttribute('aria-hidden', String(!active));
+    });
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
   }
+  show(0);
+  hero.classList.add('rotating');
+  slides.forEach(slide => { slide.hidden = false; });
   const [prev, next] = hero.querySelectorAll('.slide-controls > button');
   prev.addEventListener('click', () => show(current - 1));
   next.addEventListener('click', () => show(current + 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
   window.setInterval(() => {
     if (!document.hidden && !hero.contains(document.activeElement) && !root.classList.contains('read-motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches) show(current + 1);
-  }, 5000);
+  }, 7000);
 })();

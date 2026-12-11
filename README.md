@@ -18,7 +18,7 @@ The checked-in `docs/` directory is ready to serve as a static website. The link
 
 ## Edit the site
 
-- **Page content.** The five files in `wordpress/pages/` contain the original editable WordPress block markup retrieved for this transfer. Edit a member's profile in `people.html` and their homepage card in `home.html`.
+- **Page content.** The five files in `wordpress/pages/` contain editable WordPress block markup. Edit a member's profile in `people.html` and their homepage card in `home.html`.
 - **Shared layout.** `tools/build.py` builds the HTML navigation, footer, accessibility panel and slideshow controls. The static version uses local CSS and JavaScript for the pinned navigation, rotating campus images, moving team cards, and reading settings.
 - **Images.** `wordpress/media-map.json` maps the WordPress filenames to portable filenames in `docs/assets/media/`. The map preserves the source page markup. Credits are in [MEDIA.md](MEDIA.md).
 - **Styles.** `docs/assets/wordpress-base.css` comes from the saved WordPress styles. `docs/assets/site.css` supplies the portable layout. The WordPress base styles and saved template parts predate the final live design. The static layout is an adaptation of that design.
@@ -34,6 +34,6 @@ python3 -m http.server 8000 --directory docs
 
 ## Media availability
 
-All six member portraits are included locally. The static homepage uses Vanderbilt University photographs for its three campus scenes. The three paper illustrations for the research cards still point to the original WordPress uploads. Those downloads required access during the transfer. When an illustration cannot load, its title, research question and link remain usable. To make those images local, place the originals at the paths listed in [MEDIA.md](MEDIA.md) and rebuild.
+All six member portraits are included locally. The homepage uses three Vanderbilt University campus photographs. The research illustrations and horizontal lab wordmark are also bundled locally. See [MEDIA.md](MEDIA.md) for credits.
 
 Changes committed here do not automatically synchronize back to WordPress.

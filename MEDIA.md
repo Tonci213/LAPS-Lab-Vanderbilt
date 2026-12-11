@@ -13,12 +13,6 @@ The original page sources retain their captions, image descriptions and WordPres
 | Class of 2030 at the Commons | Vanderbilt University, [A Welcome Week for the History Books](https://news.vanderbilt.edu/2026/08/27/first-day-same-vanderbilt-a-welcome-week-for-the-history-books/) |
 | Poppins and OpenDyslexic | Packaged by Fontsource. Distribution notices are in `docs/assets/fonts/`. |
 
-## Referenced WordPress illustrations
+## Research illustrations
 
-The original URLs are present in `wordpress/pages/home.html`. To serve these files locally, save them under `docs/assets/media/` using the filenames below and run `python3 tools/build.py`.
-
-| Research card | Local filename |
-| --- | --- |
-| AI & Adaptive Learning | `adaptive-learning.jpg` |
-| Student Persistence | `student-persistence.jpg` |
-| Higher Education Pathways | `higher-education-pathways.jpg` |
+The three paper-style illustrations were newly generated for this public website using the original WordPress image descriptions. The book and circuit paths represent adaptive learning, the ribbon and steps represent persistence, and the paths beneath an arch represent higher education pathways. The Home and Research pages serve them from `docs/assets/media/`. The horizontal LAPS Lab wordmark comes from the original brand artwork.
