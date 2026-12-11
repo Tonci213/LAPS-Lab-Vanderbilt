@@ -1,10 +1,10 @@
 # LAPS Lab website
 
-[![LAPS Lab homepage with the question “What Helps Students Keep Learning?” over an aerial view of Vanderbilt](media/homepage-preview.webp)](https://laps-lab-research.toncirafael.chatgpt.site/)
+![LAPS Lab homepage with the question “What Helps Students Keep Learning?” over an aerial view of Vanderbilt](media/homepage-preview.webp)
 
-[**Open the live website**](https://laps-lab-research.toncirafael.chatgpt.site/) · [**Download the offline HTML**](https://github.com/Tonci213/LAPS-Lab-Vanderbilt/raw/refs/heads/main/LAPS-Lab.html)
+[**Download the offline HTML**](https://github.com/Tonci213/LAPS-Lab-Vanderbilt/raw/refs/heads/main/LAPS-Lab.html)
 
-Share the live website link with anyone. Repository members can also download the HTML and open it in their browser.
+The `gh-pages` branch contains the uploaded `LAPS-Lab.html` as `index.html`. To publish it at `https://tonci213.github.io/LAPS-Lab-Vanderbilt/`, select **Deploy from a branch → gh-pages → / (root)** in [GitHub Pages settings](https://github.com/Tonci213/LAPS-Lab-Vanderbilt/settings/pages).
 
 A portable copy of the Learning, AI & Pathway Systems Lab website, prepared December 11, 2026. It includes Home, Research, People, News, and Contact. The People page includes Conrad Borchers, Xiaoshan Huang, Jasmine Zhang, Tonci Yason Rafael, Zuzanna Szul, and Harshita Ahuja.
 
